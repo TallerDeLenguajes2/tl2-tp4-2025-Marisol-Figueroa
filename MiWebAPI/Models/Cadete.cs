@@ -1,4 +1,4 @@
-namespace MiCadeteria
+namespace MiWebAPI.Models
 {
     public class Cadete
     {

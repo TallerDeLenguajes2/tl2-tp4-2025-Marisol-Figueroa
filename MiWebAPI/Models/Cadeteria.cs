@@ -1,97 +1,77 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace MiCadeteria
+namespace MiWebAPI.Models
 {
     public class Cadeteria
     {
-        public string Nombre { get; private set; }
-        public string Telefono { get; private set; }
-        public List<Cadete> Cadetes { get; private set; }
-        public List<Pedido> Pedidos { get; private set; }
+        public string Nombre { get; set; }
+        public string Telefono { get; set; }
+        public List<Cadete> ListaCadetes { get; set; }
+        public List<Pedido> ListaDePedidos { get; set; }
 
-        public Cadeteria(string nombre, string telefono, List<Cadete> cadetes)
+        // Constructor
+        public Cadeteria(string nombre, string telefono, List<Cadete> listaCadetes)
         {
             Nombre = nombre;
             Telefono = telefono;
-            Cadetes = cadetes;
-            Pedidos = new List<Pedido>();
+            ListaCadetes = listaCadetes ?? new List<Cadete>();
+            ListaDePedidos = new List<Pedido>();
         }
 
-        public string MostrarNombreCadeteria()
+        // Método auxiliar para agregar la lista de cadetes
+        public void AgregarListaCadetes(List<Cadete> cadetes)
         {
-            return Nombre;
+            ListaCadetes = cadetes ?? new List<Cadete>();
         }
 
-        public string AgregarPedido(string nombreCliente, string telefono, string direccion, string referencia, string observacion)
+        // Método auxiliar para agregar la lista de pedidos
+        public void AgregarListaPedidos(List<Pedido> pedidos)
         {
-            int id = Pedidos.Count + 1;
-            var cliente = new Cliente(nombreCliente, telefono, direccion, referencia);
-            var pedido = new Pedido(id, observacion, cliente);
-            Pedidos.Add(pedido);
-            return $"Pedido creado con ID {id}";
+            ListaDePedidos = pedidos ?? new List<Pedido>();
         }
 
-        public string AsignarCadeteAPedido(int idCadete, int idPedido)
+        // Retornar lista de pedidos (getter usado por el controlador)
+        public List<Pedido> ListaPedidos()
         {
-            var cadete = Cadetes.FirstOrDefault(c => c.Id == idCadete);
-            var pedido = Pedidos.FirstOrDefault(p => p.Numero == idPedido);
-
-            if (cadete == null || pedido == null)
-                return "Cadete o pedido no encontrado.";
-
-            pedido.AsignarCadete(cadete);
-            return $"Pedido {idPedido} asignado a {cadete.Nombre}.";
+            return ListaDePedidos;
         }
 
-        public string CambiarEstadoPedido(int idPedido, int nuevoEstado)
+        // Dar de alta un nuevo pedido
+        public void DarAltaPedido(Pedido nuevoPedido)
         {
-            var pedido = Pedidos.FirstOrDefault(p => p.Numero == idPedido);
-            if (pedido == null) return "Pedido no encontrado.";
-
-            pedido.CambiarEstado((EstadoPedido)nuevoEstado);
-            return $"Estado del pedido {idPedido} cambiado a {pedido.Estado}.";
+            ListaDePedidos.Add(nuevoPedido);
         }
 
-        public double JornalACobrar(int idCadete)
+        // Buscar pedido por número
+        public Pedido? BuscarPedido(int numero)
         {
-            return Pedidos
-                .Where(p => p.CadeteAsignado != null && p.CadeteAsignado.Id == idCadete && p.Estado == EstadoPedido.Entregado)
-                .Count() * 500.0;
+            return ListaDePedidos.FirstOrDefault(p => p.Numero == numero);
         }
 
-        public List<string> ObtenerPedidos()
+        // Asignar pedido a un cadete
+        public void AsignarPedido(int numeroPedido, int idCadete)
         {
-            return Pedidos.Select(p => p.ObtenerResumen()).ToList();
-        }
+            var pedido = BuscarPedido(numeroPedido);
+            var cadete = ListaCadetes.FirstOrDefault(c => c.Id == idCadete);
 
-        public List<string> ObtenerCadetes()
-        {
-            return Cadetes.Select(c => c.ObtenerResumen()).ToList();
-        }
-
-        public List<string> GenerarInforme()
-        {
-            var informe = new List<string>();
-            informe.Add("-- INFORME DE JORNADA --");
-
-            int totalEntregados = 0;
-            double totalJornal = 0.0;
-
-            foreach (var cad in Cadetes)
+            if (pedido != null && cadete != null)
             {
-                double jornal = JornalACobrar(cad.Id);
-                int entregados = Pedidos.Count(p => p.CadeteAsignado == cad && p.Estado == EstadoPedido.Entregado);
-                informe.Add($"{cad.Nombre}: {entregados} entregados | Jornal ${jornal}");
-                totalEntregados += entregados;
-                totalJornal += jornal;
+                pedido.CadeteAsignado = cadete;
+                pedido.Estado = EstadoPedido.Asignado;
             }
+        }
 
-            double promedio = Cadetes.Count > 0 ? (double)totalEntregados / Cadetes.Count : 0;
-            informe.Add($"Total entregados: {totalEntregados} | Total jornal: ${totalJornal} | Promedio: {promedio:0.00}");
+        // Cambiar pedido a otro cadete
+        public void CambiarCadete(int numeroPedido, int idNuevoCadete)
+        {
+            var pedido = BuscarPedido(numeroPedido);
+            var nuevoCadete = ListaCadetes.FirstOrDefault(c => c.Id == idNuevoCadete);
 
-            return informe;
+            if (pedido != null && nuevoCadete != null)
+            {
+                pedido.CadeteAsignado = nuevoCadete;
+            }
         }
     }
 }

@@ -1,9 +1,9 @@
-namespace MiCadeteria
+namespace MiWebAPI.Models
 {
     public enum EstadoPedido
     {
         Pendiente,
-        EnCamino,
+        Asignado,
         Entregado
     }
 

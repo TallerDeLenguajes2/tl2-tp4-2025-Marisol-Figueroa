@@ -30,3 +30,7 @@ C:\TallerII\tl2-tp4-2025-Marisol-Figueroa\MiWebAPI\obj\Debug\net8.0\refint\MiWeb
 C:\TallerII\tl2-tp4-2025-Marisol-Figueroa\MiWebAPI\obj\Debug\net8.0\MiWebAPI.pdb
 C:\TallerII\tl2-tp4-2025-Marisol-Figueroa\MiWebAPI\obj\Debug\net8.0\MiWebAPI.genruntimeconfig.cache
 C:\TallerII\tl2-tp4-2025-Marisol-Figueroa\MiWebAPI\obj\Debug\net8.0\ref\MiWebAPI.dll
+C:\TallerII\tl2-tp4-2025-Marisol-Figueroa\MiWebAPI\obj\Debug\net8.0\MiWebAPI.sourcelink.json
+C:\TallerII\tl2-tp4-2025-Marisol-Figueroa\MiWebAPI\bin\Debug\net8.0\Datos\Cadeteria.json
+C:\TallerII\tl2-tp4-2025-Marisol-Figueroa\MiWebAPI\bin\Debug\net8.0\Datos\Cadetes.json
+C:\TallerII\tl2-tp4-2025-Marisol-Figueroa\MiWebAPI\bin\Debug\net8.0\Datos\Pedidos.json
